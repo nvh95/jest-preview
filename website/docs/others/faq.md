@@ -26,6 +26,19 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 
 Automatic Mode is in the experimental phase. If you are experiencing any issues when using Automatic Mode, please let us know at [Jest Preview's GitHub issue](https://github.com/nvh95/jest-preview/issues/new?assignees=&labels=&template=bug_report.md&title=). We appreciate your feedback and it would be super helpful for us to have a reproducible repository.
 
+## Why does a button appear in the preview but do nothing when I click it?
+
+`debug()` saves the HTML from the Jest DOM. The dashboard renders that HTML, including any captured styles.
+Event listeners and application state from the Jest process stay in that process. For example, a click handler
+registered with `addEventListener` works in the test, while clicking the same button in the dashboard leaves
+the captured state unchanged. To preview the result of an interaction, perform the action in your test and
+call `debug()` after it.
+
+For browser interactions that need the running application, open your dev server or staging URL in the
+browser you use to test. A [remote Chrome desktop](https://cloudbrowser.tv/browser-in-browser) can open a
+reachable staging URL when you need a second browser profile. A local dev server's `localhost` address
+refers to the machine running the browser.
+
 ## The preview does not reload automatically
 
 This is likely that you are using a Linux system. Please update [jest-preview](https://www.npmjs.com/package/jest-preview) to the newest version (`>= 0.2.8`) to get the problem fixed. If it still persists, please help to [report a bug](https://github.com/nvh95/jest-preview/issues/new?assignees=&labels=bug&template=bug_report.md&title=) with a minimum reproduction.
